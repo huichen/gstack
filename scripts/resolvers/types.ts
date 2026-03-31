@@ -10,8 +10,8 @@ export interface HostPaths {
 
 export const HOST_PATHS: Record<Host, HostPaths> = {
   claude: {
-    skillRoot: '~/.claude/skills/gstack',
-    localSkillRoot: '.claude/skills/gstack',
+    skillRoot: '~/.openclaw/skills/gstack',
+    localSkillRoot: '.openclaw/skills/gstack',
     binDir: '~/.openclaw/skills/gstack/bin',
     browseDir: '~/.openclaw/skills/gstack/browse/dist',
     designDir: '~/.openclaw/skills/gstack/design/dist',

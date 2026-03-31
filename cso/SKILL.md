@@ -640,7 +640,7 @@ Scan installed Claude Code skills for malicious patterns. 36% of published skill
 **Tier 1 — repo-local (automatic):** Scan the repo's local skills directory for suspicious patterns:
 
 ```bash
-ls -la .claude/skills/ 2>/dev/null
+ls -la .openclaw/skills/ 2>/dev/null
 ```
 
 Use Grep to search all local skill SKILL.md files for suspicious patterns:

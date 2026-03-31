@@ -295,10 +295,10 @@ function processExternalHost(
   }
 
   // Replace hardcoded Claude paths with host-appropriate paths
-  result = result.replace(/~\/\.claude\/skills\/gstack/g, ctx.paths.skillRoot);
-  result = result.replace(/\.claude\/skills\/gstack/g, ctx.paths.localSkillRoot);
-  result = result.replace(/\.claude\/skills\/review/g, `${config.hostSubdir}/skills/gstack/review`);
-  result = result.replace(/\.claude\/skills/g, `${config.hostSubdir}/skills`);
+  result = result.replace(/~\/\.openclaw\/skills\/gstack/g, ctx.paths.skillRoot);
+  result = result.replace(/\.openclaw\/skills\/gstack/g, ctx.paths.localSkillRoot);
+  result = result.replace(/\.openclaw\/skills\/review/g, `${config.hostSubdir}/skills/gstack/review`);
+  result = result.replace(/\.openclaw\/skills/g, `${config.hostSubdir}/skills`);
 
   // Factory-only: translate Claude Code tool names to generic phrasing
   if (host === 'factory') {

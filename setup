@@ -93,7 +93,7 @@ if [ "$LOCAL_INSTALL" -eq 1 ]; then
     echo "Error: --local is only supported for Claude Code (not Codex)." >&2
     exit 1
   fi
-  INSTALL_SKILLS_DIR="$(pwd)/.claude/skills"
+  INSTALL_SKILLS_DIR="$(pwd)/.openclaw/skills"
   mkdir -p "$INSTALL_SKILLS_DIR"
   HOST="claude"
   INSTALL_CODEX=0
@@ -577,7 +577,7 @@ if [ "$INSTALL_CLAUDE" -eq 1 ]; then
   else
     echo "gstack ready (claude)."
     echo "  browse: $BROWSE_BIN"
-    echo "  (skipped skill symlinks — not inside .claude/skills/)"
+    echo "  (skipped skill symlinks — not inside .openclaw/skills/)"
   fi
 fi
 
@@ -632,9 +632,9 @@ if [ "$INSTALL_KIRO" -eq 1 ]; then
   done
 
   # Rewrite root SKILL.md paths for Kiro
-  sed -e "s|~/.claude/skills/gstack|~/.kiro/skills/gstack|g" \
-      -e "s|\.claude/skills/gstack|.kiro/skills/gstack|g" \
-      -e "s|\.claude/skills|.kiro/skills|g" \
+  sed -e "s|~/.openclaw/skills/gstack|~/.kiro/skills/gstack|g" \
+      -e "s|\.openclaw/skills/gstack|.kiro/skills/gstack|g" \
+      -e "s|\.openclaw/skills|.kiro/skills|g" \
       "$SOURCE_GSTACK_DIR/SKILL.md" > "$KIRO_GSTACK/SKILL.md"
 
   if [ ! -d "$AGENTS_DIR" ]; then
@@ -649,7 +649,7 @@ if [ "$INSTALL_KIRO" -eq 1 ]; then
       # Rewrite the default GSTACK_ROOT value and any remaining literal paths.
       sed -e 's|\$HOME/.codex/skills/gstack|$HOME/.kiro/skills/gstack|g' \
           -e "s|~/.codex/skills/gstack|~/.kiro/skills/gstack|g" \
-          -e "s|~/.claude/skills/gstack|~/.kiro/skills/gstack|g" \
+          -e "s|~/.openclaw/skills/gstack|~/.kiro/skills/gstack|g" \
           "$skill_dir/SKILL.md" > "$target_dir/SKILL.md"
     done
     echo "gstack ready (kiro)."

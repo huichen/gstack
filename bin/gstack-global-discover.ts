@@ -175,7 +175,7 @@ function getGitRemote(cwd: string): string | null {
 // ── Scanners ───────────────────────────────────────────────────────────────
 
 function scanClaudeCode(since: Date): Session[] {
-  const projectsDir = join(homedir(), ".claude", "projects");
+  const projectsDir = join(homedir(), ".openclaw", "projects");
   if (!existsSync(projectsDir)) return [];
 
   const sessions: Session[] = [];
@@ -512,8 +512,8 @@ async function resolveAndDeduplicate(sessions: Session[]): Promise<Repo[]> {
   // Sort by total sessions descending
   repos.sort(
     (a, b) =>
-      b.sessions.claude_code + b.sessions.codex + b.sessions.gemini -
-      (a.sessions.claude_code + a.sessions.codex + a.sessions.gemini)
+      b.sessions.openclaw_code + b.sessions.codex + b.sessions.gemini -
+      (a.sessions.openclaw_code + a.sessions.codex + a.sessions.gemini)
   );
 
   return repos;
@@ -544,7 +544,7 @@ async function main() {
   console.error(`→ ${repos.length} unique repos`);
 
   // Count per-tool repo counts
-  const ccRepos = new Set(repos.filter((r) => r.sessions.claude_code > 0).map((r) => r.remote)).size;
+  const ccRepos = new Set(repos.filter((r) => r.sessions.openclaw_code > 0).map((r) => r.remote)).size;
   const codexRepos = new Set(repos.filter((r) => r.sessions.codex > 0).map((r) => r.remote)).size;
   const geminiRepos = new Set(repos.filter((r) => r.sessions.gemini > 0).map((r) => r.remote)).size;
 
@@ -570,9 +570,9 @@ async function main() {
     console.log(`Repos: ${repos.length} unique`);
     console.log("");
     for (const repo of repos) {
-      const total = repo.sessions.claude_code + repo.sessions.codex + repo.sessions.gemini;
+      const total = repo.sessions.openclaw_code + repo.sessions.codex + repo.sessions.gemini;
       const tools = [];
-      if (repo.sessions.claude_code > 0) tools.push(`CC:${repo.sessions.claude_code}`);
+      if (repo.sessions.openclaw_code > 0) tools.push(`CC:${repo.sessions.openclaw_code}`);
       if (repo.sessions.codex > 0) tools.push(`Codex:${repo.sessions.codex}`);
       if (repo.sessions.gemini > 0) tools.push(`Gemini:${repo.sessions.gemini}`);
       console.log(`  ${repo.name} (${total} sessions) — ${tools.join(", ")}`);

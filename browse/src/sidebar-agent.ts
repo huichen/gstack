@@ -106,7 +106,7 @@ function shorten(str: string): string {
     .replace(new RegExp(B.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), '$B')
     .replace(/\/Users\/[^/]+/g, '~')
     .replace(/\/conductor\/workspaces\/[^/]+\/[^/]+/g, '')
-    .replace(/\.claude\/skills\/gstack\//g, '')
+    .replace(/\.openclaw\/skills\/gstack\//g, '')
     .replace(/browse\/dist\/browse/g, '$B');
 }
 

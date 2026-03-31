@@ -9,7 +9,7 @@ for entry in "claude:claude" "codex:codex" "droid:factory" "kiro-cli:kiro"; do
   if command -v "$bin" >/dev/null 2>&1; then
     ver=$("$bin" --version 2>/dev/null | head -1 || echo "unknown")
     case "$label" in
-      claude)  spath="$HOME/.claude/skills/gstack" ;;
+      claude)  spath="$HOME/.openclaw/skills/gstack" ;;
       codex)   spath="$HOME/.codex/skills/gstack" ;;
       factory) spath="$HOME/.factory/skills/gstack" ;;
       kiro)    spath="$HOME/.kiro/skills/gstack" ;;

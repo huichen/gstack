@@ -169,16 +169,16 @@ project uses.
 
 ## Vendored symlink awareness
 
-When developing gstack, `.claude/skills/gstack` may be a symlink back to this
+When developing gstack, `.openclaw/skills/gstack` may be a symlink back to this
 working directory (gitignored). This means skill changes are **live immediately** —
 great for rapid iteration, risky during big refactors where half-written skills
 could break other Claude Code sessions using gstack concurrently.
 
-**Check once per session:** Run `ls -la .claude/skills/gstack` to see if it's a
+**Check once per session:** Run `ls -la .openclaw/skills/gstack` to see if it's a
 symlink or a real copy. If it's a symlink to your working directory, be aware that:
 - Template changes + `bun run gen:skill-docs` immediately affect all gstack invocations
 - Breaking changes to SKILL.md.tmpl files can break concurrent gstack sessions
-- During large refactors, remove the symlink (`rm .claude/skills/gstack`) so the
+- During large refactors, remove the symlink (`rm .openclaw/skills/gstack`) so the
   global install at `~/.openclaw/skills/gstack/` is used instead
 
 **Prefix setting:** Skill symlinks use either short names (`qa -> gstack/qa`) or
@@ -379,8 +379,8 @@ Also when running targeted E2E tests to debug failures:
 The active skill lives at `~/.openclaw/skills/gstack/`. After making changes:
 
 1. Push your branch
-2. Fetch and reset in the skill directory: `cd ~/.claude/skills/gstack && git fetch origin && git reset --hard origin/main`
-3. Rebuild: `cd ~/.claude/skills/gstack && bun run build`
+2. Fetch and reset in the skill directory: `cd ~/.openclaw/skills/gstack && git fetch origin && git reset --hard origin/main`
+3. Rebuild: `cd ~/.openclaw/skills/gstack && bun run build`
 
 Or copy the binaries directly:
 - `cp browse/dist/browse ~/.openclaw/skills/gstack/browse/dist/browse`

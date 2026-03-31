@@ -93,10 +93,10 @@ if (fs.existsSync(AGENTS_DIR)) {
       codexCount++;
       const content = fs.readFileSync(skillMd, 'utf-8');
       // Quick validation: must have frontmatter with name + description only
-      const hasClaude = content.includes('.claude/skills');
+      const hasClaude = content.includes('.openclaw/skills');
       if (hasClaude) {
         hasErrors = true;
-        console.log(`  \u274c ${dir.padEnd(30)} — contains .claude/skills reference`);
+        console.log(`  \u274c ${dir.padEnd(30)} — contains .openclaw/skills reference`);
       } else {
         console.log(`  \u2705 ${dir.padEnd(30)} — OK`);
       }
@@ -124,10 +124,10 @@ if (fs.existsSync(FACTORY_DIR)) {
     if (fs.existsSync(skillMd)) {
       factoryCount++;
       const content = fs.readFileSync(skillMd, 'utf-8');
-      const hasClaude = content.includes('.claude/skills');
+      const hasClaude = content.includes('.openclaw/skills');
       if (hasClaude) {
         hasErrors = true;
-        console.log(`  \u274c ${dir.padEnd(30)} — contains .claude/skills reference`);
+        console.log(`  \u274c ${dir.padEnd(30)} — contains .openclaw/skills reference`);
       } else {
         console.log(`  \u2705 ${dir.padEnd(30)} — OK`);
       }

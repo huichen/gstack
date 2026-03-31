@@ -385,8 +385,8 @@ Tests spin up a local HTTP server (`browse/test/test-server.ts`) serving HTML fi
 The active skill lives at `~/.openclaw/skills/gstack/`. After making changes:
 
 1. Push your branch
-2. Pull in the skill directory: `cd ~/.claude/skills/gstack && git pull`
-3. Rebuild: `cd ~/.claude/skills/gstack && bun run build`
+2. Pull in the skill directory: `cd ~/.openclaw/skills/gstack && git pull`
+3. Rebuild: `cd ~/.openclaw/skills/gstack && bun run build`
 
 Or copy the binary directly: `cp browse/dist/browse ~/.openclaw/skills/gstack/browse/dist/browse`
 

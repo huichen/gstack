@@ -6,7 +6,7 @@ Thanks for wanting to make gstack better. Whether you're fixing a typo in a skil
 
 gstack skills are Markdown files that Claude Code discovers from a `skills/` directory. Normally they live at `~/.openclaw/skills/gstack/` (your global install). But when you're developing gstack itself, you want Claude Code to use the skills *in your working tree* — so edits take effect instantly without copying or deploying anything.
 
-That's what dev mode does. It symlinks your repo into the local `.claude/skills/` directory so Claude Code reads skills straight from your checkout.
+That's what dev mode does. It symlinks your repo into the local `.openclaw/skills/` directory so Claude Code reads skills straight from your checkout.
 
 ```bash
 git clone <repo> && cd gstack
@@ -44,8 +44,8 @@ the issue, fix it, and open a PR.
 4. **Symlink your fork into the project where you hit the bug:**
    ```bash
    # In your core project (the one where gstack annoyed you)
-   ln -sfn /path/to/your/gstack-fork .claude/skills/gstack
-   cd .claude/skills/gstack && bun install && bun run build && ./setup
+   ln -sfn /path/to/your/gstack-fork .openclaw/skills/gstack
+   cd .openclaw/skills/gstack && bun install && bun run build && ./setup
    ```
    Setup creates the per-skill symlinks (`qa -> gstack/qa`, etc.) and asks your
    prefix preference. Pass `--no-prefix` to skip the prompt and use short names.
@@ -63,13 +63,13 @@ When you have 3+ gstack sessions open simultaneously, every question tells you w
 ## Working on gstack inside the gstack repo
 
 When you're editing gstack skills and want to test them by actually using gstack
-in the same repo, `bin/dev-setup` wires this up. It creates `.claude/skills/`
+in the same repo, `bin/dev-setup` wires this up. It creates `.openclaw/skills/`
 symlinks (gitignored) pointing back to your working tree, so Claude Code uses
 your local edits instead of the global install.
 
 ```
 gstack/                          <- your working tree
-├── .claude/skills/              <- created by dev-setup (gitignored)
+├── .openclaw/skills/              <- created by dev-setup (gitignored)
 │   ├── gstack -> ../../         <- symlink back to repo root
 │   ├── review -> gstack/review  <- short names (default)
 │   ├── ship -> gstack/ship      <- or gstack-review, gstack-ship if --prefix
@@ -236,7 +236,7 @@ To add a browse command, add it to `browse/src/commands.ts`. To add a snapshot f
 
 ## Dual-host development (Claude + Codex)
 
-gstack generates SKILL.md files for two hosts: **Claude** (`.claude/skills/`) and **Codex** (`.agents/skills/`). Every template change needs to be generated for both.
+gstack generates SKILL.md files for two hosts: **Claude** (`.openclaw/skills/`) and **Codex** (`.agents/skills/`). Every template change needs to be generated for both.
 
 ### Generating for both hosts
 
@@ -258,7 +258,7 @@ bun run build
 |--------|--------|-------|
 | Output directory | `{skill}/SKILL.md` | `.agents/skills/gstack-{skill}/SKILL.md` (generated at setup, gitignored) |
 | Frontmatter | Full (name, description, allowed-tools, hooks, version) | Minimal (name + description only) |
-| Paths | `~/.claude/skills/gstack` | `$GSTACK_ROOT` (`.agents/skills/gstack` in a repo, otherwise `~/.codex/skills/gstack`) |
+| Paths | `~/.openclaw/skills/gstack` | `$GSTACK_ROOT` (`.agents/skills/gstack` in a repo, otherwise `~/.codex/skills/gstack`) |
 | Hook skills | `hooks:` frontmatter (enforced by Claude) | Inline safety advisory prose (advisory only) |
 | `/codex` skill | Included (Claude wraps codex exec) | Excluded (self-referential) |
 
@@ -278,7 +278,7 @@ bun run skill:check
 
 ### Dev setup for .agents/
 
-When you run `bin/dev-setup`, it creates symlinks in both `.claude/skills/` and `.agents/skills/` (if applicable), so Codex-compatible agents can discover your dev skills too. The `.agents/` directory is generated at setup time from `.tmpl` templates — it is gitignored and not committed.
+When you run `bin/dev-setup`, it creates symlinks in both `.openclaw/skills/` and `.agents/skills/` (if applicable), so Codex-compatible agents can discover your dev skills too. The `.agents/` directory is generated at setup time from `.tmpl` templates — it is gitignored and not committed.
 
 ### Adding a new skill
 
@@ -295,7 +295,7 @@ If you're using [Conductor](https://conductor.build) to run multiple Claude Code
 | Hook | Script | What it does |
 |------|--------|-------------|
 | `setup` | `bin/dev-setup` | Copies `.env` from main worktree, installs deps, symlinks skills |
-| `archive` | `bin/dev-teardown` | Removes skill symlinks, cleans up `.claude/` directory |
+| `archive` | `bin/dev-teardown` | Removes skill symlinks, cleans up `.openclaw/` directory |
 
 When Conductor creates a new workspace, `bin/dev-setup` runs automatically. It detects the main worktree (via `git worktree list`), copies your `.env` so API keys carry over, and sets up dev mode — no manual steps needed.
 
@@ -306,10 +306,10 @@ When Conductor creates a new workspace, `bin/dev-setup` runs automatically. It d
 - **SKILL.md files are generated.** Edit the `.tmpl` template, not the `.md`. Run `bun run gen:skill-docs` to regenerate.
 - **TODOS.md is the unified backlog.** Organized by skill/component with P0-P4 priorities. `/ship` auto-detects completed items. All planning/review/retro skills read it for context.
 - **Browse source changes need a rebuild.** If you touch `browse/src/*.ts`, run `bun run build`.
-- **Dev mode shadows your global install.** Project-local skills take priority over `~/.claude/skills/gstack`. `bin/dev-teardown` restores the global one.
+- **Dev mode shadows your global install.** Project-local skills take priority over `~/.openclaw/skills/gstack`. `bin/dev-teardown` restores the global one.
 - **Conductor workspaces are independent.** Each workspace is its own git worktree. `bin/dev-setup` runs automatically via `conductor.json`.
 - **`.env` propagates across worktrees.** Set it once in the main repo, all Conductor workspaces get it.
-- **`.claude/skills/` is gitignored.** The symlinks never get committed.
+- **`.openclaw/skills/` is gitignored.** The symlinks never get committed.
 
 ## Testing your changes in a real project
 
@@ -321,7 +321,7 @@ do real work.
 
 ```bash
 # In your core project (not the gstack repo)
-ln -sfn /path/to/your/gstack-checkout .claude/skills/gstack
+ln -sfn /path/to/your/gstack-checkout .openclaw/skills/gstack
 ```
 
 ### Step 2: Run setup to create per-skill symlinks
@@ -331,7 +331,7 @@ individual symlinks (`qa -> gstack/qa`, `ship -> gstack/ship`, etc.), not throug
 the `gstack/` directory itself. Run `./setup` to create them:
 
 ```bash
-cd .claude/skills/gstack && bun install && bun run build && ./setup
+cd .openclaw/skills/gstack && bun install && bun run build && ./setup
 ```
 
 Setup will ask whether you want short names (`/qa`) or namespaced (`/gstack-qa`).
@@ -348,7 +348,7 @@ call picks it up immediately. No restart needed.
 Remove the project-local symlink. Claude Code falls back to `~/.openclaw/skills/gstack/`:
 
 ```bash
-rm .claude/skills/gstack
+rm .openclaw/skills/gstack
 ```
 
 The per-skill symlinks (`qa`, `ship`, etc.) still point to `gstack/...`, so they'll
@@ -359,8 +359,8 @@ resolve to the global install automatically.
 If you vendored gstack with one prefix setting and want to switch:
 
 ```bash
-cd .claude/skills/gstack && ./setup --no-prefix   # switch to /qa, /ship
-cd .claude/skills/gstack && ./setup --prefix       # switch to /gstack-qa, /gstack-ship
+cd .openclaw/skills/gstack && ./setup --no-prefix   # switch to /qa, /ship
+cd .openclaw/skills/gstack && ./setup --prefix       # switch to /gstack-qa, /gstack-ship
 ```
 
 Setup cleans up the old symlinks automatically. No manual cleanup needed.
@@ -370,7 +370,7 @@ Setup cleans up the old symlinks automatically. No manual cleanup needed.
 If you don't want per-project symlinks, you can switch the global install:
 
 ```bash
-cd ~/.claude/skills/gstack
+cd ~/.openclaw/skills/gstack
 git fetch origin
 git checkout origin/<branch>
 bun install && bun run build && ./setup

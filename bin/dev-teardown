@@ -6,8 +6,8 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
 removed=()
 
-# ─── Clean up .claude/skills/ ─────────────────────────────────
-CLAUDE_SKILLS="$REPO_ROOT/.claude/skills"
+# ─── Clean up .openclaw/skills/ ─────────────────────────────────
+CLAUDE_SKILLS="$REPO_ROOT/.openclaw/skills"
 if [ -d "$CLAUDE_SKILLS" ]; then
   for link in "$CLAUDE_SKILLS"/*/; do
     name="$(basename "$link")"
@@ -53,4 +53,4 @@ if [ ${#removed[@]} -gt 0 ]; then
 else
   echo "No symlinks found."
 fi
-echo "Dev mode deactivated. Global gstack (~/.claude/skills/gstack) is now active."
+echo "Dev mode deactivated. Global gstack (~/.openclaw/skills/gstack) is now active."
