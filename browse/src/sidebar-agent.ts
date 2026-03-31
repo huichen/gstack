@@ -17,7 +17,7 @@ const QUEUE = process.env.SIDEBAR_QUEUE_PATH || path.join(process.env.HOME || '/
 const SERVER_PORT = parseInt(process.env.BROWSE_SERVER_PORT || '34567', 10);
 const SERVER_URL = `http://127.0.0.1:${SERVER_PORT}`;
 const POLL_MS = 200;  // 200ms poll — keeps time-to-first-token low
-const B = process.env.BROWSE_BIN || path.resolve(__dirname, '../../.claude/skills/gstack/browse/dist/browse');
+const B = process.env.BROWSE_BIN || path.resolve(__dirname, '../../.openclaw/skills/gstack/browse/dist/browse');
 
 let lastLine = 0;
 let authToken: string | null = null;

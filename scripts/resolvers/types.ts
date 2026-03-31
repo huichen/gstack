@@ -12,9 +12,9 @@ export const HOST_PATHS: Record<Host, HostPaths> = {
   claude: {
     skillRoot: '~/.claude/skills/gstack',
     localSkillRoot: '.claude/skills/gstack',
-    binDir: '~/.claude/skills/gstack/bin',
-    browseDir: '~/.claude/skills/gstack/browse/dist',
-    designDir: '~/.claude/skills/gstack/design/dist',
+    binDir: '~/.openclaw/skills/gstack/bin',
+    browseDir: '~/.openclaw/skills/gstack/browse/dist',
+    designDir: '~/.openclaw/skills/gstack/design/dist',
   },
   codex: {
     skillRoot: '$GSTACK_ROOT',

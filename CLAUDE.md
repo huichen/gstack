@@ -179,7 +179,7 @@ symlink or a real copy. If it's a symlink to your working directory, be aware th
 - Template changes + `bun run gen:skill-docs` immediately affect all gstack invocations
 - Breaking changes to SKILL.md.tmpl files can break concurrent gstack sessions
 - During large refactors, remove the symlink (`rm .claude/skills/gstack`) so the
-  global install at `~/.claude/skills/gstack/` is used instead
+  global install at `~/.openclaw/skills/gstack/` is used instead
 
 **Prefix setting:** Skill symlinks use either short names (`qa -> gstack/qa`) or
 namespaced (`gstack-qa -> gstack/qa`), controlled by `skill_prefix` in
@@ -376,12 +376,12 @@ Also when running targeted E2E tests to debug failures:
 
 ## Deploying to the active skill
 
-The active skill lives at `~/.claude/skills/gstack/`. After making changes:
+The active skill lives at `~/.openclaw/skills/gstack/`. After making changes:
 
 1. Push your branch
 2. Fetch and reset in the skill directory: `cd ~/.claude/skills/gstack && git fetch origin && git reset --hard origin/main`
 3. Rebuild: `cd ~/.claude/skills/gstack && bun run build`
 
 Or copy the binaries directly:
-- `cp browse/dist/browse ~/.claude/skills/gstack/browse/dist/browse`
-- `cp design/dist/design ~/.claude/skills/gstack/design/dist/design`
+- `cp browse/dist/browse ~/.openclaw/skills/gstack/browse/dist/browse`
+- `cp design/dist/design ~/.openclaw/skills/gstack/design/dist/design`

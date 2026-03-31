@@ -191,7 +191,7 @@ Or do it manually:
 2. **Toggle "Developer mode" ON** (top-right corner)
 3. **Click "Load unpacked"** — a file picker opens
 4. **Navigate to the extension folder:** Press **Cmd+Shift+G** in the file picker to open "Go to folder", then paste one of these paths:
-   - Global install: `~/.claude/skills/gstack/extension`
+   - Global install: `~/.openclaw/skills/gstack/extension`
    - Dev/source: `<gstack-repo>/extension`
 
    Press Enter, then click **Select**.
@@ -382,13 +382,13 @@ Tests spin up a local HTTP server (`browse/test/test-server.ts`) serving HTML fi
 
 ### Deploying to the active skill
 
-The active skill lives at `~/.claude/skills/gstack/`. After making changes:
+The active skill lives at `~/.openclaw/skills/gstack/`. After making changes:
 
 1. Push your branch
 2. Pull in the skill directory: `cd ~/.claude/skills/gstack && git pull`
 3. Rebuild: `cd ~/.claude/skills/gstack && bun run build`
 
-Or copy the binary directly: `cp browse/dist/browse ~/.claude/skills/gstack/browse/dist/browse`
+Or copy the binary directly: `cp browse/dist/browse ~/.openclaw/skills/gstack/browse/dist/browse`
 
 ### Adding a new command
 
